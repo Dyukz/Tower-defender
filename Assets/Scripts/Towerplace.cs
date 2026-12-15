@@ -17,6 +17,6 @@ public class Towerplace : MonoBehaviour
     
     void Update()
     {
-        if(Input.GetKey(Keyco))
+        if(Input.GetKey(KeyCode.E));
     }
 }
