@@ -6,9 +6,7 @@ public class Towerplace : MonoBehaviour
 
     void Update()
     {
-<<<<<<< Updated upstream
-        if(Input.GetKey(KeyCode.E));
-=======
+       
         if (Input.GetMouseButtonDown(0))
         {
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -22,6 +20,5 @@ public class Towerplace : MonoBehaviour
                 Instantiate(TowerA, target, Quaternion.identity);
             }
         }
->>>>>>> Stashed changes
     }
 }
