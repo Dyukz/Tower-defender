@@ -17,4 +17,4 @@ MonoBehaviour:
   geschwindigkeit: 3
   schadenAnBase: 5
   schadenIntervall: 3
-  geldBelohnung: 5
+  geldBelohnung: 3

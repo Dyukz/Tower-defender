@@ -45,5 +45,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gegnerPrefab: {fileID: 985009293838445981, guid: 4c0524878af75a7438e2ff73e65c976d, type: 3}
-  abstandSekunden: 2
-  anzahlGegner: 5
+  abstandSekunden: 3.5
+  anzahlGegner: 6

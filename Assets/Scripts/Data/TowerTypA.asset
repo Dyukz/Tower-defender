@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   towerName: TowerA
   kosten: 10
-  reichweite: 10
+  reichweite: 7
   schuesseProSekunde: 1
   schaden: 25
   projektilPrefab: {fileID: 4071808160183057396, guid: 5090df08b37209b45b61fe39155cf6f9, type: 3}
