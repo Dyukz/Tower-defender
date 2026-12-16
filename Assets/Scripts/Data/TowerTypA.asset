@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TowerTypA
   m_EditorClassIdentifier: 
   towerName: TowerA
-  kosten: 50
+  kosten: 10
   reichweite: 10
   schuesseProSekunde: 1
   schaden: 25
