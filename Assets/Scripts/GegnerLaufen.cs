@@ -1,18 +1,22 @@
 using UnityEngine;
-using UnityEngine.AI; // Wichtig für NavMesh!
+using UnityEngine.AI;
 
 public class GegnerLaufen : MonoBehaviour
 {
+    public EnemyData daten;
+
     void Start()
     {
-        // Holt die NavMeshAgent-Komponente vom Gegner
         NavMeshAgent agent = GetComponent<NavMeshAgent>();
 
-        // Sucht automatisch das Objekt namens "Ziel" in der Szene
+        if (daten != null && agent != null)
+        {
+            agent.speed = daten.geschwindigkeit;
+        }
+
         GameObject ziel = GameObject.Find("Ziel");
 
-        // Sagt dem NavMeshAgent, wo er hinlaufen soll
-        if (ziel != null)
+        if (ziel != null && agent != null)
         {
             agent.SetDestination(ziel.transform.position);
         }

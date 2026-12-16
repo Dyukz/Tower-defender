@@ -8,7 +8,7 @@ public class BaseHealth : MonoBehaviour
     public int schadenProTick = 5;
     public float schadenIntervall = 3f;
 
-    public GameObject gameOverPanel; 
+    public GameObject gameOverPanel;
 
     private Dictionary<GameObject, float> gegnerInBase = new Dictionary<GameObject, float>();
     private bool istGameOver = false;
@@ -58,7 +58,6 @@ public class BaseHealth : MonoBehaviour
         if (istGameOver) return;
 
         baseLeben -= schaden;
-        Debug.Log("Base getroffen! Restliches Leben: " + baseLeben);
 
         if (baseLeben <= 0)
         {
@@ -69,22 +68,25 @@ public class BaseHealth : MonoBehaviour
     void GameOverAusloesen()
     {
         istGameOver = true;
-        Debug.Log("Game Over!");
 
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(true);
         }
 
-        Time.timeScale = 0f;
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.StateAendern(GameState.GameOver);
+        }
+        else
+        {
+            Time.timeScale = 0f;
+        }
     }
 
-        public void SpielNeuStarten()
+    public void SpielNeuStarten()
     {
-        
         Time.timeScale = 1f;
-
-       
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

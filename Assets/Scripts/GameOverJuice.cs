@@ -3,11 +3,10 @@ using UnityEngine;
 [RequireComponent(typeof(CanvasGroup))]
 public class GameOverJuice : MonoBehaviour
 {
-    public float fadeDauer = 0.8f;      // Wie schnell der Screen einblendet
-    public RectTransform pulsObjekt;    // Z. B. dein GameOverText oder Icon
-    public float pulsStaerke = 0.05f;   // Wie stark es größer/kleiner wird
-    public float pulsTempo = 2.5f;      // Wie schnell es atmet
-
+    public float fadeDauer = 0.8f;      
+        public RectTransform pulsObjekt;    
+    public float pulsStaerke = 0.05f;   
+    public float pulsTempo = 2.5f;      
     private CanvasGroup canvasGroup;
     private float fadeTimer = 0f;
     private Vector3 originalGroesse;

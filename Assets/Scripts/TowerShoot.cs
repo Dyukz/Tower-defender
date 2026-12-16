@@ -2,15 +2,20 @@ using UnityEngine;
 
 public class TowerShoot : MonoBehaviour
 {
-    public GameObject projektilPrefab;     public Transform schussPunkt;      
-    public float reichweite = 10f;
-    public float schuesseProSekunde = 1f;
+    public TowerData daten;
+    public Transform schussPunkt;
 
     private float schussCooldown = 0f;
     private Transform aktuellesZiel;
 
     void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.aktuellerState != GameState.Playing)
+            return;
+
+        if (daten == null)
+            return;
+
         NaechstenGegnerSuchen();
 
         if (aktuellesZiel == null)
@@ -19,7 +24,7 @@ public class TowerShoot : MonoBehaviour
         if (schussCooldown <= 0f)
         {
             Schiessen();
-            schussCooldown = 1f / schuesseProSekunde;
+            schussCooldown = 1f / daten.schuesseProSekunde;
         }
 
         schussCooldown -= Time.deltaTime;
@@ -27,7 +32,6 @@ public class TowerShoot : MonoBehaviour
 
     void NaechstenGegnerSuchen()
     {
-        
         GameObject[] gegnerListe = GameObject.FindGameObjectsWithTag("Enemy");
         float kuerzesteDistanz = Mathf.Infinity;
         GameObject naechsterGegner = null;
@@ -42,7 +46,7 @@ public class TowerShoot : MonoBehaviour
             }
         }
 
-        if (naechsterGegner != null && kuerzesteDistanz <= reichweite)
+        if (naechsterGegner != null && kuerzesteDistanz <= daten.reichweite)
         {
             aktuellesZiel = naechsterGegner.transform;
         }
@@ -54,22 +58,21 @@ public class TowerShoot : MonoBehaviour
 
     void Schiessen()
     {
-       
         Vector3 startPos = schussPunkt != null ? schussPunkt.position : transform.position;
 
-        GameObject projektilObjekt = Instantiate(projektilPrefab, startPos, Quaternion.identity);
+        GameObject projektilObjekt = Instantiate(daten.projektilPrefab, startPos, Quaternion.identity);
         Projectile projektil = projektilObjekt.GetComponent<Projectile>();
 
         if (projektil != null)
         {
-            projektil.ZielSetzen(aktuellesZiel);
+            projektil.ZielSetzen(aktuellesZiel, daten.schaden);
         }
     }
 
-    
     void OnDrawGizmosSelected()
     {
+        if (daten == null) return;
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, reichweite);
+        Gizmos.DrawWireSphere(transform.position, daten.reichweite);
     }
 }

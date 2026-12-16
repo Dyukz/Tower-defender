@@ -3,16 +3,16 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-   
     public static event Action<GameObject, int> OnGegnerGetroffen;
 
     public float geschwindigkeit = 20f;
-    public int schaden = 25;
+    private int schaden = 25;
     private Transform ziel;
 
-    public void ZielSetzen(Transform neuesZiel)
+    public void ZielSetzen(Transform neuesZiel, int neuerSchaden)
     {
         ziel = neuesZiel;
+        schaden = neuerSchaden;
     }
 
     void Update()
@@ -38,9 +38,7 @@ public class Projectile : MonoBehaviour
 
     void Treffer()
     {
-       
         OnGegnerGetroffen?.Invoke(ziel.gameObject, schaden);
-
         Destroy(gameObject);
     }
 }

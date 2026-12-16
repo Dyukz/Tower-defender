@@ -231,10 +231,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7e5b9575dcaf1945a836e562e14e68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projektilPrefab: {fileID: 4071808160183057396, guid: 5090df08b37209b45b61fe39155cf6f9, type: 3}
-  schussPunkt: {fileID: 0}
-  reichweite: 10
-  schuesseProSekunde: 1
+  daten: {fileID: 11400000, guid: 09c3ca821a069924589d6c3cf8a9f501, type: 2}
+  schussPunkt: {fileID: 4125123523885893871}
 --- !u!1 &8458444611900328954
 GameObject:
   m_ObjectHideFlags: 0

@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: -885022801566044524}
   - component: {fileID: 5902605364183341593}
   m_Layer: 0
-  m_Name: Gegner
+  m_Name: ZombieA
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c48600707901a8d46b25f346feb2bbec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  daten: {fileID: 11400000, guid: 15b4612914bb8004791600d489b98915, type: 2}
 --- !u!114 &-885022801566044524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160,7 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67aad519a3d1e884e8a3e3ae9a5b17c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  leben: 100
+  daten: {fileID: 11400000, guid: 15b4612914bb8004791600d489b98915, type: 2}
 --- !u!54 &5902605364183341593
 Rigidbody:
   m_ObjectHideFlags: 0
