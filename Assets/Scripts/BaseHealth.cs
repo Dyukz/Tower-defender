@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BaseHealth : MonoBehaviour
 {
@@ -7,13 +8,15 @@ public class BaseHealth : MonoBehaviour
     public int schadenProTick = 5;
     public float schadenIntervall = 3f;
 
+    public GameObject gameOverPanel; 
+
     private Dictionary<GameObject, float> gegnerInBase = new Dictionary<GameObject, float>();
+    private bool istGameOver = false;
 
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Enemy") && !gegnerInBase.ContainsKey(other.gameObject))
         {
-          
             gegnerInBase.Add(other.gameObject, 0f);
         }
     }
@@ -28,12 +31,12 @@ public class BaseHealth : MonoBehaviour
 
     void Update()
     {
-        
+        if (istGameOver) return;
+
         List<GameObject> aktuelleGegner = new List<GameObject>(gegnerInBase.Keys);
 
         foreach (GameObject gegner in aktuelleGegner)
         {
-           
             if (gegner == null)
             {
                 gegnerInBase.Remove(gegner);
@@ -45,20 +48,43 @@ public class BaseHealth : MonoBehaviour
             if (gegnerInBase[gegner] >= schadenIntervall)
             {
                 SchadenNehmen(schadenProTick);
-                gegnerInBase[gegner] = 0f; 
+                gegnerInBase[gegner] = 0f;
             }
         }
     }
 
     void SchadenNehmen(int schaden)
     {
+        if (istGameOver) return;
+
         baseLeben -= schaden;
         Debug.Log("Base getroffen! Restliches Leben: " + baseLeben);
 
         if (baseLeben <= 0)
         {
-            Debug.Log("Game Over!");
-            Destroy(gameObject);
+            GameOverAusloesen();
         }
+    }
+
+    void GameOverAusloesen()
+    {
+        istGameOver = true;
+        Debug.Log("Game Over!");
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+        }
+
+        Time.timeScale = 0f;
+    }
+
+        public void SpielNeuStarten()
+    {
+        
+        Time.timeScale = 1f;
+
+       
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
