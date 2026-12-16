@@ -28,6 +28,11 @@ public class GegnerLeben : MonoBehaviour
 
             if (leben <= 0)
             {
+                if (GameManager.Instance != null && daten != null)
+                {
+                    GameManager.Instance.WeizenHinzufuegen(daten.geldBelohnung);
+                }
+
                 Destroy(gameObject);
             }
         }

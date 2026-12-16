@@ -14,8 +14,10 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     public GameState aktuellerState = GameState.Playing;
+    public int weizen = 20;
 
     public static event Action<GameState> OnStateChanged;
+    public static event Action<int> OnWeizenGeaendert;
 
     void Awake()
     {
@@ -30,6 +32,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         StateAendern(GameState.Playing);
+        OnWeizenGeaendert?.Invoke(weizen);
     }
 
     public void StateAendern(GameState neuerState)
@@ -50,5 +53,21 @@ public class GameManager : MonoBehaviour
         }
 
         OnStateChanged?.Invoke(neuerState);
+    }
+
+    public bool WeizenAusgeben(int betrag)
+    {
+        if (weizen < betrag)
+            return false;
+
+        weizen -= betrag;
+        OnWeizenGeaendert?.Invoke(weizen);
+        return true;
+    }
+
+    public void WeizenHinzufuegen(int betrag)
+    {
+        weizen += betrag;
+        OnWeizenGeaendert?.Invoke(weizen);
     }
 }
