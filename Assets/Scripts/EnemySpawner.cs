@@ -2,29 +2,35 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public GameObject gegnerPrefab;
-    public float abstandSekunden = 2f;
-    public int anzahlGegner = 5;
+    private GameObject aktuellesPrefab;
+    private int verbleibendeGegner = 0;
+    private float spawnAbstand = 3.5f;
+    private float timer = 0f;
 
-    private int gespawnteGegner = 0;
+    public bool IstFertig => verbleibendeGegner <= 0;
 
-    void Start()
+    public void WelleStarten(GameObject prefab, int anzahl, float abstand)
     {
-        InvokeRepeating("GegnerSpawnen", 0f, abstandSekunden);
+        aktuellesPrefab = prefab;
+        verbleibendeGegner = anzahl;
+        spawnAbstand = abstand;
+        timer = 0f;
     }
 
-    void GegnerSpawnen()
+    void Update()
     {
         if (GameManager.Instance != null && GameManager.Instance.aktuellerState != GameState.Playing)
             return;
 
-        if (gespawnteGegner >= anzahlGegner)
-        {
-            CancelInvoke("GegnerSpawnen");
+        if (verbleibendeGegner <= 0 || aktuellesPrefab == null)
             return;
-        }
 
-        Instantiate(gegnerPrefab, transform.position, Quaternion.identity);
-        gespawnteGegner++;
+        timer -= Time.deltaTime;
+        if (timer <= 0f)
+        {
+            Instantiate(aktuellesPrefab, transform.position, Quaternion.identity);
+            verbleibendeGegner--;
+            timer = spawnAbstand;
+        }
     }
 }
