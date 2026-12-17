@@ -10,11 +10,14 @@ public class Towerplace : MonoBehaviour
 
     private List<GameObject> platzierteTuerme = new List<GameObject>();
     private int ausgewaehlterIndex = -1;
+    private TowerShoot ausgewaehlterTurm;
 
     public int AusgewaehlterIndex => ausgewaehlterIndex;
     public bool IstImBauModus => ausgewaehlterIndex >= 0;
+    public TowerShoot AusgewaehlterTurm => ausgewaehlterTurm;
 
     public static event Action<int> OnAuswahlGeaendert;
+    public static event Action<TowerShoot> OnTurmAusgewaehlt;
 
     void Update()
     {
@@ -28,41 +31,59 @@ public class Towerplace : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3))
             SlotUmschalten(2);
         else if (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1))
+        {
             AuswahlSetzen(-1);
-
-        if (ausgewaehlterIndex < 0)
-            return;
+            TurmAuswahlSetzen(null);
+        }
 
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
 
-        if (Input.GetMouseButtonDown(0))
+        if (!Input.GetMouseButtonDown(0))
+            return;
+
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        bool hatGetroffen = Physics.Raycast(ray, out RaycastHit raycastHit, float.MaxValue, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+
+        if (ausgewaehlterIndex < 0)
         {
-            GameObject gewaehlterTurm = tuerme[ausgewaehlterIndex];
-            if (gewaehlterTurm == null)
-                return;
-
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
-            if (Physics.Raycast(ray, out RaycastHit raycastHit, float.MaxValue))
+            if (hatGetroffen)
             {
-                if (raycastHit.collider.gameObject.layer == LayerMask.NameToLayer("Weg"))
-                    return;
-
-                Vector3 target = new Vector3(raycastHit.point.x, raycastHit.point.y + 1.65f, raycastHit.point.z);
-
-                if (!KannHierBauen(target))
-                    return;
-
-                int kosten = GetTurmKosten(ausgewaehlterIndex);
-
-                if (GameManager.Instance != null && !GameManager.Instance.WeizenAusgeben(kosten))
-                    return;
-
-                GameObject neuerTurm = Instantiate(gewaehlterTurm, target, Quaternion.identity);
-                platzierteTuerme.Add(neuerTurm);
+                TowerShoot getroffenerTurm = raycastHit.collider.GetComponentInParent<TowerShoot>();
+                TurmAuswahlSetzen(getroffenerTurm);
             }
+            else
+            {
+                TurmAuswahlSetzen(null);
+            }
+            return;
         }
+
+        if (!hatGetroffen)
+            return;
+
+        GameObject gewaehlterTurm = tuerme[ausgewaehlterIndex];
+        if (gewaehlterTurm == null)
+            return;
+
+        if (raycastHit.collider.gameObject.layer == LayerMask.NameToLayer("Weg"))
+            return;
+
+        if (raycastHit.collider.GetComponentInParent<TowerShoot>() != null)
+            return;
+
+        Vector3 target = new Vector3(raycastHit.point.x, raycastHit.point.y + 1.65f, raycastHit.point.z);
+
+        if (!KannHierBauen(target))
+            return;
+
+        int kosten = GetTurmKosten(ausgewaehlterIndex);
+
+        if (GameManager.Instance != null && !GameManager.Instance.WeizenAusgeben(kosten))
+            return;
+
+        GameObject neuerTurm = Instantiate(gewaehlterTurm, target, Quaternion.identity);
+        platzierteTuerme.Add(neuerTurm);
     }
 
     public void SlotUmschalten(int index)
@@ -78,11 +99,25 @@ public class Towerplace : MonoBehaviour
 
     public void AuswahlSetzen(int index)
     {
+        if (index >= 0)
+        {
+            TurmAuswahlSetzen(null);
+        }
+
         if (ausgewaehlterIndex == index)
             return;
 
         ausgewaehlterIndex = index;
         OnAuswahlGeaendert?.Invoke(ausgewaehlterIndex);
+    }
+
+    public void TurmAuswahlSetzen(TowerShoot turm)
+    {
+        if (ausgewaehlterTurm == turm)
+            return;
+
+        ausgewaehlterTurm = turm;
+        OnTurmAusgewaehlt?.Invoke(ausgewaehlterTurm);
     }
 
     public int GetTurmKosten(int index)
