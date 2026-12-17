@@ -233,6 +233,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   daten: {fileID: 11400000, guid: 09c3ca821a069924589d6c3cf8a9f501, type: 2}
   schussPunkt: {fileID: 4125123523885893871}
+  groessenModus: 0
+  upgradeSkalierung: {x: 1.5, y: 1.5, z: 1.5}
+  gesamtMultiplikator: 1
+  upgradePositionOffset: {x: 0, y: 0, z: 0}
+  animationsDauer: 0.2
+  upgradeOptik: {fileID: 0}
 --- !u!1 &8458444611900328954
 GameObject:
   m_ObjectHideFlags: 0
