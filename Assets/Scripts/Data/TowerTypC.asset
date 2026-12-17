@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b4d81230dc58644db738ee6abf693c2, type: 3}
   m_Name: TowerTypC
   m_EditorClassIdentifier: 
-  towerName: TowerA
-  kosten: 10
-  reichweite: 7
-  schuesseProSekunde: 1
-  schaden: 25
+  towerName: TowerC
+  kosten: 25
+  reichweite: 12.5
+  schuesseProSekunde: 0.4
+  schaden: 100
   projektilPrefab: {fileID: 4071808160183057396, guid: 5090df08b37209b45b61fe39155cf6f9, type: 3}
