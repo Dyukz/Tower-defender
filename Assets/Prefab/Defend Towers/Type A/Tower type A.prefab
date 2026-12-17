@@ -231,8 +231,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7e5b9575dcaf1945a836e562e14e68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  daten: {fileID: 11400000, guid: 09c3ca821a069924589d6c3cf8a9f501, type: 2}
+  daten: {fileID: 11400000, guid: ed6e1c5aa5e153547bba883a6d86a720, type: 2}
   schussPunkt: {fileID: 4125123523885893871}
+  upgradeScaleFaktor: 1.2
+  upgradeOptik: {fileID: 0}
 --- !u!1 &8458444611900328954
 GameObject:
   m_ObjectHideFlags: 0
