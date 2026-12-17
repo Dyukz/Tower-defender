@@ -85,6 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2305227158340762475}
   - component: {fileID: 2574367051141669444}
+  - component: {fileID: 6859710789671779055}
   m_Layer: 5
   m_Name: BaseLebenBalken
   m_TagString: Untagged
@@ -165,6 +166,19 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6859710789671779055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3242782327877716307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fe5166fa21dfe94ca7cb8ac8d62d430, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseHealth: {fileID: 0}
 --- !u!1 &5133521274110609591
 GameObject:
   m_ObjectHideFlags: 0
@@ -178,7 +192,7 @@ GameObject:
   - component: {fileID: 5526649909252611526}
   - component: {fileID: 5809038598753498578}
   m_Layer: 5
-  m_Name: basehealCanvas
+  m_Name: healtbarenemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
