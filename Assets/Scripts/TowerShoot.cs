@@ -1,12 +1,24 @@
 using UnityEngine;
 
+public enum UpgradeGroessenModus
+{
+    Faktor,
+    FesteGroesse
+}
+
 public class TowerShoot : MonoBehaviour
 {
     public TowerData daten;
     public Transform schussPunkt;
 
+    [Header("Upgrade Größe")]
+    public UpgradeGroessenModus groessenModus = UpgradeGroessenModus.Faktor;
+    public Vector3 upgradeSkalierung = new Vector3(1.5f, 1.5f, 1.5f);
+    [Range(0.1f, 3f)] public float gesamtMultiplikator = 1f;
+    public Vector3 upgradePositionOffset = Vector3.zero;
+    [Min(0f)] public float animationsDauer = 0.2f;
+
     [Header("Upgrade Optik")]
-    public float upgradeScaleFaktor = 1.2f;
     public GameObject upgradeOptik;
 
     public bool IstUpgraded { get; private set; }
@@ -16,6 +28,18 @@ public class TowerShoot : MonoBehaviour
 
     private float schussCooldown = 0f;
     private Transform aktuellesZiel;
+
+    private Vector3 basisScale;
+    private Vector3 basisPosition;
+    private Vector3 animStartScale;
+    private Vector3 animStartPosition;
+    private float animTimer = 0f;
+    private bool animLaeuft = false;
+
+    private UpgradeGroessenModus letzterModus;
+    private Vector3 letzteSkalierung;
+    private float letzterMultiplikator;
+    private Vector3 letzterOffset;
 
     void Awake()
     {
@@ -34,6 +58,8 @@ public class TowerShoot : MonoBehaviour
 
     void Update()
     {
+        UpgradeOptikAktualisieren();
+
         if (GameManager.Instance != null && GameManager.Instance.aktuellerState != GameState.Playing)
             return;
 
@@ -109,9 +135,22 @@ public class TowerShoot : MonoBehaviour
         AktuelleSchuesseProSekunde = daten.upgradeSchuesseProSekunde;
         AktuelleReichweite = daten.upgradeReichweite;
 
-        if (upgradeScaleFaktor > 0f && !Mathf.Approximately(upgradeScaleFaktor, 1f))
+        basisScale = transform.localScale;
+        basisPosition = transform.position;
+        animStartScale = basisScale;
+        animStartPosition = basisPosition;
+        animTimer = 0f;
+
+        if (animationsDauer > 0f)
         {
-            transform.localScale *= upgradeScaleFaktor;
+            animLaeuft = true;
+        }
+        else
+        {
+            animLaeuft = false;
+            transform.localScale = BerechneZielScale();
+            transform.position = BerechneZielPosition();
+            LetzteWerteMerken();
         }
 
         if (upgradeOptik != null)
@@ -120,6 +159,65 @@ public class TowerShoot : MonoBehaviour
         }
 
         return true;
+    }
+
+    void UpgradeOptikAktualisieren()
+    {
+        if (!IstUpgraded)
+            return;
+
+        if (animLaeuft)
+        {
+            animTimer += Time.deltaTime;
+            float t = animationsDauer > 0f ? Mathf.Clamp01(animTimer / animationsDauer) : 1f;
+            float eased = Mathf.SmoothStep(0f, 1f, t);
+
+            transform.localScale = Vector3.Lerp(animStartScale, BerechneZielScale(), eased);
+            transform.position = Vector3.Lerp(animStartPosition, BerechneZielPosition(), eased);
+
+            if (t >= 1f)
+            {
+                animLaeuft = false;
+                LetzteWerteMerken();
+            }
+            return;
+        }
+
+        if (letzterModus != groessenModus ||
+            letzteSkalierung != upgradeSkalierung ||
+            !Mathf.Approximately(letzterMultiplikator, gesamtMultiplikator) ||
+            letzterOffset != upgradePositionOffset)
+        {
+            transform.localScale = BerechneZielScale();
+            transform.position = BerechneZielPosition();
+            LetzteWerteMerken();
+        }
+    }
+
+    Vector3 BerechneZielScale()
+    {
+        Vector3 roh = groessenModus == UpgradeGroessenModus.FesteGroesse
+            ? upgradeSkalierung * gesamtMultiplikator
+            : Vector3.Scale(basisScale, upgradeSkalierung) * gesamtMultiplikator;
+
+        return new Vector3(
+            Mathf.Max(0.01f, roh.x),
+            Mathf.Max(0.01f, roh.y),
+            Mathf.Max(0.01f, roh.z)
+        );
+    }
+
+    Vector3 BerechneZielPosition()
+    {
+        return basisPosition + upgradePositionOffset;
+    }
+
+    void LetzteWerteMerken()
+    {
+        letzterModus = groessenModus;
+        letzteSkalierung = upgradeSkalierung;
+        letzterMultiplikator = gesamtMultiplikator;
+        letzterOffset = upgradePositionOffset;
     }
 
     void OnDrawGizmosSelected()
