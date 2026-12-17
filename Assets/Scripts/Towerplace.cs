@@ -1,17 +1,36 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class Towerplace : MonoBehaviour
 {
-    public GameObject TowerA;
+    public GameObject[] tuerme;
     public float mindestAbstand = 2.5f;
 
     private List<GameObject> platzierteTuerme = new List<GameObject>();
+    private int ausgewaehlterIndex = -1;
+
+    public int AusgewaehlterIndex => ausgewaehlterIndex;
+    public bool IstImBauModus => ausgewaehlterIndex >= 0;
+
+    public static event Action<int> OnAuswahlGeaendert;
 
     void Update()
     {
         if (GameManager.Instance != null && GameManager.Instance.aktuellerState != GameState.Playing)
+            return;
+
+        if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1))
+            SlotUmschalten(0);
+        else if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2))
+            SlotUmschalten(1);
+        else if (Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3))
+            SlotUmschalten(2);
+        else if (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1))
+            AuswahlSetzen(-1);
+
+        if (ausgewaehlterIndex < 0)
             return;
 
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
@@ -19,6 +38,10 @@ public class Towerplace : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
+            GameObject gewaehlterTurm = tuerme[ausgewaehlterIndex];
+            if (gewaehlterTurm == null)
+                return;
+
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
 
             if (Physics.Raycast(ray, out RaycastHit raycastHit, float.MaxValue))
@@ -31,20 +54,49 @@ public class Towerplace : MonoBehaviour
                 if (!KannHierBauen(target))
                     return;
 
-                int kosten = 10;
-                TowerShoot towerShoot = TowerA.GetComponent<TowerShoot>();
-                if (towerShoot != null && towerShoot.daten != null)
-                {
-                    kosten = towerShoot.daten.kosten;
-                }
+                int kosten = GetTurmKosten(ausgewaehlterIndex);
 
                 if (GameManager.Instance != null && !GameManager.Instance.WeizenAusgeben(kosten))
                     return;
 
-                GameObject neuerTurm = Instantiate(TowerA, target, Quaternion.identity);
+                GameObject neuerTurm = Instantiate(gewaehlterTurm, target, Quaternion.identity);
                 platzierteTuerme.Add(neuerTurm);
             }
         }
+    }
+
+    public void SlotUmschalten(int index)
+    {
+        if (tuerme == null || index < 0 || index >= tuerme.Length || tuerme[index] == null)
+            return;
+
+        if (ausgewaehlterIndex == index)
+            AuswahlSetzen(-1);
+        else
+            AuswahlSetzen(index);
+    }
+
+    public void AuswahlSetzen(int index)
+    {
+        if (ausgewaehlterIndex == index)
+            return;
+
+        ausgewaehlterIndex = index;
+        OnAuswahlGeaendert?.Invoke(ausgewaehlterIndex);
+    }
+
+    public int GetTurmKosten(int index)
+    {
+        if (tuerme == null || index < 0 || index >= tuerme.Length || tuerme[index] == null)
+            return 0;
+
+        TowerShoot towerShoot = tuerme[index].GetComponent<TowerShoot>();
+        if (towerShoot != null && towerShoot.daten != null)
+        {
+            return towerShoot.daten.kosten;
+        }
+
+        return 10;
     }
 
     bool KannHierBauen(Vector3 position)
