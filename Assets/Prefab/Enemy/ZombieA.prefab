@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 5684191069274531353}
   - component: {fileID: -885022801566044524}
   - component: {fileID: 5902605364183341593}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: ZombieA
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ NavMeshAgent:
   m_Height: 2
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 0
+  m_ObstacleAvoidanceType: 4
 --- !u!114 &5684191069274531353
 MonoBehaviour:
   m_ObjectHideFlags: 0
