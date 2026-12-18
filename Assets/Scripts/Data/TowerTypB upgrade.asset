@@ -12,8 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b4d81230dc58644db738ee6abf693c2, type: 3}
   m_Name: TowerTypB upgrade
   m_EditorClassIdentifier: 
+<<<<<<< Updated upstream
   towerName: TowerB upgrade
   kosten: 30
+=======
+  towerName: TowerB
+  kosten: 15
+>>>>>>> Stashed changes
   reichweite: 5.5
   schuesseProSekunde: 4
   schaden: 10
