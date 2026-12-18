@@ -145,19 +145,18 @@ public class RTSKameraController : MonoBehaviour
     {
         float dt = Time.unscaledDeltaTime;
 
-        // Horizontal drehen
+        
         if (Input.GetKey(KeyCode.Q))
             zielYRotation -= rotationsSpeedTaste * dt;
         if (Input.GetKey(KeyCode.E))
             zielYRotation += rotationsSpeedTaste * dt;
 
-        // Neigungswinkel per Taste ändern (R = steiler von oben, F = flacher)
         if (steilerTaste != KeyCode.None && Input.GetKey(steilerTaste))
             neigungsWinkel += neigungsSpeedTaste * dt;
         if (flacherTaste != KeyCode.None && Input.GetKey(flacherTaste))
             neigungsWinkel -= neigungsSpeedTaste * dt;
 
-        // Rechtsklick gedrückt halten zum freien Drehen & Kippen
+       
         if (Input.GetMouseButtonDown(1))
         {
             rotiertMitMaus = EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject();
