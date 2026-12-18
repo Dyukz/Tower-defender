@@ -1,24 +1,66 @@
 using UnityEngine;
-using UnityEngine.AI;
 
-public class GegnerLaufen : MonoBehaviour
+public class GegnerLeben : MonoBehaviour
 {
     public EnemyData daten;
 
-    void Start()
+    public int MaxLeben => maxLeben;
+    public int AktuellesLeben => leben;
+
+    private int basisLeben;
+    private int maxLeben;
+    private int leben;
+    private bool wurdeInitialisiert = false;
+
+    void Awake()
     {
-        NavMeshAgent agent = GetComponent<NavMeshAgent>();
+        BasisLebenInitialisieren();
+    }
 
-        if (daten != null && agent != null)
+    void BasisLebenInitialisieren()
+    {
+        if (wurdeInitialisiert)
+            return;
+
+        basisLeben = daten != null ? daten.maxLeben : 100;
+        maxLeben = Mathf.Max(1, basisLeben);
+        leben = maxLeben;
+        wurdeInitialisiert = true;
+    }
+
+    public void HpSkalieren(float faktor)
+    {
+        BasisLebenInitialisieren();
+        maxLeben = Mathf.Max(1, Mathf.RoundToInt(basisLeben * Mathf.Max(0.1f, faktor)));
+        leben = maxLeben;
+    }
+
+    void OnEnable()
+    {
+        Projectile.OnGegnerGetroffen += SchadenNehmen;
+    }
+
+    void OnDisable()
+    {
+        Projectile.OnGegnerGetroffen -= SchadenNehmen;
+    }
+
+    void SchadenNehmen(GameObject getroffenerGegner, int schaden)
+    {
+        if (getroffenerGegner != gameObject)
+            return;
+
+        BasisLebenInitialisieren();
+        leben -= schaden;
+
+        if (leben <= 0)
         {
-            agent.speed = daten.geschwindigkeit;
-        }
+            if (GameManager.Instance != null && daten != null)
+            {
+                GameManager.Instance.WeizenHinzufuegen(daten.geldBelohnung);
+            }
 
-        GameObject ziel = GameObject.Find("Ziel");
-
-        if (ziel != null && agent != null)
-        {
-            agent.SetDestination(ziel.transform.position);
+            Destroy(gameObject);
         }
     }
 }

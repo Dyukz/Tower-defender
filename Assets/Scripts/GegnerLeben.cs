@@ -1,40 +1,24 @@
 using UnityEngine;
+using UnityEngine.AI;
 
-public class GegnerLeben : MonoBehaviour
+public class GegnerLaufen : MonoBehaviour
 {
     public EnemyData daten;
-    private int leben;
 
     void Start()
     {
-        leben = daten != null ? daten.maxLeben : 100;
-    }
+        NavMeshAgent agent = GetComponent<NavMeshAgent>();
 
-    void OnEnable()
-    {
-        Projectile.OnGegnerGetroffen += SchadenNehmen;
-    }
-
-    void OnDisable()
-    {
-        Projectile.OnGegnerGetroffen -= SchadenNehmen;
-    }
-
-    void SchadenNehmen(GameObject getroffenerGegner, int schaden)
-    {
-        if (getroffenerGegner == gameObject)
+        if (daten != null && agent != null)
         {
-            leben -= schaden;
+            agent.speed = daten.geschwindigkeit;
+        }
 
-            if (leben <= 0)
-            {
-                if (GameManager.Instance != null && daten != null)
-                {
-                    GameManager.Instance.WeizenHinzufuegen(daten.geldBelohnung);
-                }
+        GameObject ziel = GameObject.Find("Ziel");
 
-                Destroy(gameObject);
-            }
+        if (ziel != null && agent != null)
+        {
+            agent.SetDestination(ziel.transform.position);
         }
     }
 }

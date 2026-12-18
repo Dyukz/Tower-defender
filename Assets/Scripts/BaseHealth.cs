@@ -43,6 +43,7 @@ public class BaseHealth : MonoBehaviour
     void Update()
     {
         if (istGameOver) return;
+        if (GameManager.Instance != null && GameManager.Instance.aktuellerState != GameState.Playing) return;
 
         List<GameObject> aktuelleGegner = new List<GameObject>(gegnerInBase.Keys);
 
@@ -94,7 +95,14 @@ public class BaseHealth : MonoBehaviour
             gameOverPanel.SetActive(true);
         }
 
-        Time.timeScale = 0f;
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.StateAendern(GameState.GameOver);
+        }
+        else
+        {
+            Time.timeScale = 0f;
+        }
     }
 
     public void SpielNeuStarten()
