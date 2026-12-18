@@ -8,9 +8,16 @@ public class Towerplace : MonoBehaviour
     public GameObject[] tuerme;
     public float mindestAbstand = 2.5f;
 
+    [Header("Rechtsklick-Abbrechen")]
+    public float rechtsklickDragSchwelle = 8f;
+    public float rechtsklickMaxDauer = 0.3f;
+
     private List<GameObject> platzierteTuerme = new List<GameObject>();
     private int ausgewaehlterIndex = -1;
     private TowerShoot ausgewaehlterTurm;
+    private bool rechtsklickAktiv = false;
+    private Vector3 rechtsklickStartPos;
+    private float rechtsklickStartZeit;
 
     public int AusgewaehlterIndex => ausgewaehlterIndex;
     public bool IstImBauModus => ausgewaehlterIndex >= 0;
@@ -22,7 +29,10 @@ public class Towerplace : MonoBehaviour
     void Update()
     {
         if (GameManager.Instance != null && GameManager.Instance.aktuellerState != GameState.Playing)
+        {
+            rechtsklickAktiv = false;
             return;
+        }
 
         if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1))
             SlotUmschalten(0);
@@ -30,10 +40,29 @@ public class Towerplace : MonoBehaviour
             SlotUmschalten(1);
         else if (Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3))
             SlotUmschalten(2);
-        else if (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1))
+        else if (Input.GetKeyDown(KeyCode.Escape))
         {
             AuswahlSetzen(-1);
             TurmAuswahlSetzen(null);
+        }
+
+        if (Input.GetMouseButtonDown(1))
+        {
+            rechtsklickAktiv = true;
+            rechtsklickStartPos = Input.mousePosition;
+            rechtsklickStartZeit = Time.unscaledTime;
+        }
+        else if (Input.GetMouseButtonUp(1) && rechtsklickAktiv)
+        {
+            rechtsklickAktiv = false;
+            float bewegung = Vector2.Distance(rechtsklickStartPos, Input.mousePosition);
+            float dauer = Time.unscaledTime - rechtsklickStartZeit;
+
+            if (bewegung <= rechtsklickDragSchwelle && dauer <= rechtsklickMaxDauer)
+            {
+                AuswahlSetzen(-1);
+                TurmAuswahlSetzen(null);
+            }
         }
 
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
