@@ -18,3 +18,7 @@ MonoBehaviour:
   schuesseProSekunde: 1
   schaden: 25
   projektilPrefab: {fileID: 4071808160183057396, guid: 5090df08b37209b45b61fe39155cf6f9, type: 3}
+  upgradeKosten: 10
+  upgradeSchaden: 35
+  upgradeSchuesseProSekunde: 1.5
+  upgradeReichweite: 9

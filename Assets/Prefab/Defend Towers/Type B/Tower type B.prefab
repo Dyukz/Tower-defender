@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 4282662347027423148}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.74, z: 0}
+  m_LocalPosition: {x: 0, y: -0.62, z: 0}
   m_LocalScale: {x: 0.5, y: 1.84, z: 0.51}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -137,7 +137,7 @@ Transform:
   m_GameObject: {fileID: 8061592551476663380}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.74, z: 0}
+  m_LocalPosition: {x: 0, y: 1.42, z: 0}
   m_LocalScale: {x: 0.98, y: 0.98, z: 0.98}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -234,6 +234,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   daten: {fileID: 11400000, guid: ed6e1c5aa5e153547bba883a6d86a720, type: 2}
   schussPunkt: {fileID: 4125123523885893871}
+  drehTeil: {fileID: 0}
+  drehGeschwindigkeit: 10
+  rotationsOffsetY: 0
   groessenModus: 0
   upgradeSkalierung: {x: 1.5, y: 1.5, z: 1.5}
   gesamtMultiplikator: 1

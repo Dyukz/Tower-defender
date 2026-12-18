@@ -11,6 +11,11 @@ public class TowerShoot : MonoBehaviour
     public TowerData daten;
     public Transform schussPunkt;
 
+    [Header("Rotation zum Gegner")]
+    public Transform drehTeil;
+    public float drehGeschwindigkeit = 10f;
+    public float rotationsOffsetY = 0f;
+
     [Header("Upgrade Größe")]
     public UpgradeGroessenModus groessenModus = UpgradeGroessenModus.Faktor;
     public Vector3 upgradeSkalierung = new Vector3(1.5f, 1.5f, 1.5f);
@@ -66,18 +71,36 @@ public class TowerShoot : MonoBehaviour
         if (daten == null || AktuelleSchuesseProSekunde <= 0f)
             return;
 
+        if (schussCooldown > 0f)
+        {
+            schussCooldown -= Time.deltaTime;
+        }
+
         NaechstenGegnerSuchen();
 
         if (aktuellesZiel == null)
             return;
+
+        ZumZielDrehen();
 
         if (schussCooldown <= 0f)
         {
             Schiessen();
             schussCooldown = 1f / AktuelleSchuesseProSekunde;
         }
+    }
 
-        schussCooldown -= Time.deltaTime;
+    void ZumZielDrehen()
+    {
+        Transform zielTransform = drehTeil != null ? drehTeil : transform;
+        Vector3 richtung = aktuellesZiel.position - zielTransform.position;
+        richtung.y = 0f;
+
+        if (richtung.sqrMagnitude < 0.001f)
+            return;
+
+        Quaternion zielRotation = Quaternion.LookRotation(richtung) * Quaternion.Euler(0f, rotationsOffsetY, 0f);
+        zielTransform.rotation = Quaternion.Slerp(zielTransform.rotation, zielRotation, drehGeschwindigkeit * Time.deltaTime);
     }
 
     void NaechstenGegnerSuchen()
